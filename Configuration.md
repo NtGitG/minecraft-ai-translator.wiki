@@ -1,47 +1,70 @@
 # Configuration
 
-## File locations
+MineGlot is configured from the in-game GUI. The mod is client-side only, and your API key stays stored locally on your computer.
+
+## File Locations
 
 | What | Path |
 | --- | --- |
 | Main config | `.minecraft/config/mineglot.cfg` |
-| Translation cache (RocksDB) | `.minecraft/config/mineglot/translations` |
-| UI language files | Inside the mod jar (`assets/mineglot/lang/`) |
+| Translation cache | `.minecraft/config/mineglot/translations` |
+| UI language files | Inside the mod jar: `assets/mineglot/lang/` |
 
-## First-time setup (GUI)
+## Main Configuration Screen
 
-1. **API key** — OpenAI or Claude (stored locally in `mineglot.cfg`).
-2. **Provider + model** — pick what you want to use.
-3. **Default language** — language you *read* (incoming chat translations).
-4. **Target language** — language you *write* when using `/translate` / `/trs`.
+![MineGlot configuration screen](images/configuration.png)
 
-## Useful toggles (config / GUI)
+From this screen you can access the important setup pages:
 
-| Setting | Effect |
+- API key
+- Model
+- Language
+- Default language
+- Target players
+- Statistics
+
+## API Key
+
+![API key screen](images/api-key.png)
+
+Your key is stored locally in `mineglot.cfg`. It is only used to send translation requests to the AI provider you choose.
+
+Do not share `mineglot.cfg`, logs, or screenshots that show private keys.
+
+## Provider And Model
+
+![Model screen](images/model.png)
+
+MineGlot supports OpenAI and Claude. Choose the provider/model you want to use before testing translations.
+
+## Languages
+
+| Translation language | Default language |
 | --- | --- |
-| Sign translation | Translate text on signs you look at |
-| Max cache memory | RAM limit for in-memory cache (MB) |
+| ![Language screen](images/language.png) | ![Default language screen](images/default-language.png) |
 
-## Target players
+- **Language**: used for outgoing translations with `/translate` or `/trs`.
+- **Default language**: used for incoming chat translations from selected players.
 
-Not stored in `mineglot.cfg` as a long list — managed in-game via **Target players** screen.
+## Target Players
 
-- Add/remove players while online on a server.
-- List resets on disconnect.
+![Target player screen](images/select-player.png)
 
-See [How It Works](How-It-Works).
+Use this screen to select online players whose chat should be translated automatically.
 
-## Runtime behavior
+- Your own messages are never auto-translated.
+- The target player list resets when you disconnect.
+- Commands like `/trs <text>` do not require a target player.
 
-- Lingua language detector loads **in the background** (first launch can feel slower).
-- RocksDB starts **in the background**.
-- Cache is checked **before** every API call.
+## Statistics
 
-> **Warning** — API keys are local but sensitive. Never share `mineglot.cfg` or logs that contain keys.
+![Statistics screen](images/stats.png)
 
-## Safe reset
+The statistics screen shows cache entries, success rate, memory usage, cache hits, and misses.
+
+## Safe Reset
 
 1. Close Minecraft.
 2. Backup `mineglot.cfg` if you want to keep settings.
-3. To clear only cached translations: delete the `mineglot/translations` folder.
+3. To clear only cached translations, delete the `mineglot/translations` folder.
 4. Restart and test with `/translate hello`.

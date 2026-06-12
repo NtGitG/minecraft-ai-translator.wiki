@@ -1,71 +1,67 @@
 # How It Works
 
-MineGlot is a **client-side** mod. Nothing runs on the server — your API key and cache stay on your PC.
+MineGlot is a **client-side** mod. Nothing runs on the server: your API key and cache stay on your PC.
 
-## Two ways to translate
+## In-Game Context
 
-### 1. Commands (`/translate`, `/trs`, `/translation`)
+The HUD shows useful translation context without opening the menu.
 
-You type text yourself. The mod sends it to the AI and shows the result in chat.
+![MineGlot HUD](images/hud.png)
 
-- Uses your **target language** from the GUI (what you want to speak *to* others).
-- Does **not** need a player on the target list.
-- Good for quick tests and sending translated lines yourself.
+## Two Ways To Translate
 
-`/translation` has one extra mode:
+### 1. Commands
 
-1. Run `/translation` without text.
-2. For 30 seconds, already visible chat lines and newly received chat lines become clickable.
-3. Click a chat line to translate that exact line.
+You type text yourself. The mod sends it to the selected AI provider and shows or sends the translated result.
 
-### 2. Incoming chat (automatic)
+- `/translate <text>` or `/trs <text>` translates text to your selected language.
+- `/trs <player> <text>` translates text and sends it as a private message to an online player.
+- `/translation` lets you click an already visible or incoming chat line for translation.
 
-When someone else writes in chat, MineGlot can translate their message **into your default language**.
+Command translations do **not** require a player on the target list.
+
+### 2. Incoming Chat
+
+When another player writes in chat, MineGlot can translate the message into your default language.
 
 Requirements:
 
-1. The sender is on your **target players** list (GUI → Target players).
+1. The sender is on your **target players** list.
 2. The sender is not you.
 3. The chat format is recognized by the parser.
+
+![Target player screen](images/select-player.png)
 
 Flow:
 
 ```text
-Chat message → parse player + text → filter target/not you
-            → cache check → API if needed → show translation in chat
+Chat message -> parse player + text -> target filter
+             -> cache check -> API if needed -> show translation in chat
 ```
 
-## Target players (important)
+## Signs
 
-Open the main GUI → **Target players** → add online players you want to follow.
+If sign translation is enabled, look at a sign to get a translation.
 
-- Only messages from listed players are auto-translated.
-- Your own messages are never auto-translated.
-- The list is cleared when you disconnect from a server.
+Sign translation is separate from chat commands and target players.
 
-## Signs (optional)
-
-If enabled in config:
-
-- **Signs**: look at a sign to get a translation.
-
-Sign translation is separate from chat commands.
-
-## Cache (why repeats feel instant)
+## Cache
 
 Before calling the API, MineGlot checks:
 
-1. **Memory cache** (fast, same session)
-2. **RocksDB** on disk (survives restarts)
+1. **Memory cache** for fast same-session repeats.
+2. **RocksDB cache** on disk for repeats after restarting Minecraft.
 
 Same text + same target language can return instantly without a new API call.
 
-Use `/trs-clear` to drop the last cached entry if you need a fresh translation.
+![Cache statistics](images/stats.png)
 
-## Language detection
+Use `/trs-clear` to remove the last cached translation if you need a fresh result.
+
+## Language Detection
 
 For incoming chat, Lingua detects the source language when needed.
 
-For `/translate` commands, you choose the target language in settings; detection is used where the pipeline needs a source language for the API.
+For `/translate` and `/trs`, you choose the target language in settings. The pipeline uses source detection only where the provider request needs it.
 
-> **Note** — Some servers (e.g. Hypixel) restrict client mods. Check server rules before using MineGlot online.
+> Note: some servers restrict client mods. Check server rules before using MineGlot online.

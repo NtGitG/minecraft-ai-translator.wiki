@@ -5,27 +5,44 @@
 - Minecraft `1.8.9`
 - Forge `11.15.1.2318`
 - Java `8`
-- One API key (OpenAI or Claude)
+- One OpenAI or Claude API key
 
 ## Install
 
-1. Build the project or download a release `.jar`.
+1. Download a MineGlot release `.jar`.
 2. Copy the jar to `%APPDATA%/.minecraft/mods`.
 3. Launch Minecraft with the Forge 1.8.9 profile.
 
-## First run (5 minutes)
+## Open MineGlot
 
-1. Open the **MineGlot** menu from the in-game GUI (main screen).
-2. Set your **API key** and pick **provider + model**.
-3. Set **default language** (what you read) and **target language** (what you write with `/trs`).
-4. Optional: **Target players** → add players whose chat you want auto-translated.
-5. Test: `/translate Bonjour`
+MineGlot adds an entry point to the Minecraft game menu.
 
-> **Tip** — If nothing happens, verify the API key, provider, model, and selected languages.
+![MineGlot button in the game menu](images/game-menu.png)
 
-> **More detail** — Read [How It Works](How-It-Works) for commands vs auto chat.
+Open MineGlot to access the main client menu.
 
-## Build from source
+![MineGlot main menu](images/menu-haut.png)
+
+## First Setup
+
+1. Open **API key** and add your OpenAI or Claude key.
+2. Open **Model** and choose your provider/model.
+3. Open **Language** and choose the language you want to translate into.
+4. Open **Default language** and choose the language you read incoming chat in.
+5. Optional: open **Target players** and select online players to auto-translate.
+6. Test with `/translate Bonjour` or `/trs Bonjour`.
+
+| API key | Model |
+| --- | --- |
+| ![API key screen](images/api-key.png) | ![Model screen](images/model.png) |
+
+| Translation language | Default language |
+| --- | --- |
+| ![Language screen](images/language.png) | ![Default language screen](images/default-language.png) |
+
+> Tip: if nothing happens, verify the API key, provider, model, and selected languages.
+
+## Build From Source
 
 ```powershell
 .\gradlew.bat clean build
