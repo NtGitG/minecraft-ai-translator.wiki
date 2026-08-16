@@ -9,9 +9,19 @@
 
 ## Install
 
-1. Download a MineGlot release `.jar`.
-2. Copy the jar to `%APPDATA%/.minecraft/mods`.
-3. Launch Minecraft with the Forge 1.8.9 profile.
+1. Open the [latest MineGlot release](https://github.com/NtGitG/minecraft-ai-translator/releases/latest).
+2. Download the final `MineGlot-<version>.jar`. Do not install a `-dev` or `-thin` jar.
+3. Close Minecraft completely.
+4. Remove any older MineGlot jar from `%APPDATA%/.minecraft/mods` to avoid loading two versions.
+5. Copy the new jar to `%APPDATA%/.minecraft/mods`.
+6. Launch Minecraft with the Forge 1.8.9 profile.
+
+For the current release, the file is
+[`MineGlot-1.0.3.jar`](https://github.com/NtGitG/minecraft-ai-translator/releases/download/v1.0.3/MineGlot-1.0.3.jar).
+
+> MineGlot 1.0.3 is the first public version with the update checker. Players
+> using the older public 1.0.2 jar must install 1.0.3 manually. Future stable
+> versions can then be announced inside the mod. See [Updates](Updates).
 
 ## Open MineGlot
 
@@ -48,7 +58,8 @@ Open MineGlot to access the main client menu.
 .\gradlew.bat clean build
 ```
 
-Jar output: `build/libs/`
+Jar output: `build/libs/`. The distributable file has no `-dev` or `-thin`
+suffix (for example, `MineGlot-1.0.3.jar`).
 
 Quick compile:
 

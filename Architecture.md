@@ -6,8 +6,11 @@ High-level map of the mod — enough to find your way in the code, not a full cl
 
 ```text
 MineGlot (Forge) → MineGlotLifecycle
-                 → ServiceManager (config, DB, cache, translation, events, Lingua)
-                 → ClientShutdownManager (clean exit)
+                 → configuration + i18n
+                 → ServiceManager (DB, cache, translation services)
+                 → commands + Forge event listeners + Lingua preload
+                 → UpdateCheckService (one asynchronous check per session)
+                 → ClientShutdownManager + JVM shutdown hook (clean exit)
 ```
 
 ## Translation paths
@@ -15,12 +18,13 @@ MineGlot (Forge) → MineGlotLifecycle
 ### Commands
 
 ```text
-/translate, /translation → handler → TranslationOrchestrator
-                                    → ValidationService
-                                    → TranslationCacheApiFlow (cache → API → render)
+/translate, /trs → TranslateCommandHandler → TranslationOrchestrator
+                                           → ValidationService
+                                           → TranslationCacheApiFlow (cache → API → render)
 ```
 
 ```text
+/translation <text> → TranslationCommandHandler → local translation
 /translation without text → ChatSelectionDecorator
                           → existing GuiNewChat lines become clickable
                           → click runs /translation <line>
@@ -36,6 +40,20 @@ ClientChatReceivedEvent → ChatMessageInterceptor
 ```
 
 While selection mode is active, `ChatSelectionEventHandler` also marks newly received chat lines as clickable.
+
+## Update flow
+
+```text
+MineGlotLifecycle → UpdateCheckService (background)
+                  → GitHubLatestReleaseClient
+                  → /releases/latest (stable releases only)
+                  → UpdateNotificationController waits for main menu
+                  → UpdateAvailableGui
+                       → Download: confirm + open trusted GitHub release page
+                       → Later / Back: dismiss for this session
+```
+
+The updater never writes to `.minecraft/mods` and never replaces its own jar.
 
 ## Cache and API flow
 
@@ -66,10 +84,14 @@ TranslationOrchestrator
 | Config | `ConfigurationManager`, `ModConfig` |
 | UI | `ScreenManager`, screens under `ui/gui/screens/` |
 | Commands | `CommandManager`, handlers under `core/command/` |
+| Updates | `UpdateCheckService`, `GitHubLatestReleaseClient`, `UpdateNotificationController` |
 
 ## Tests
 
-Logic that does not need Minecraft is covered under `src/test/java` (parser, cache, storage keys, retry policy, API request builders).
+Logic that does not need a running Minecraft client is covered under
+`src/test/java`: parsers, cache and storage, retry policy, request builders,
+commands, models, signs, semantic versions, release URL validation, update
+checks, notification UI behavior, and i18n.
 
 Run:
 

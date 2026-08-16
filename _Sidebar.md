@@ -9,6 +9,7 @@
 - [Configuration](Configuration)
 - [Commands](Commands)
 - [Languages & Models](Languages-and-Models)
+- [Updates](Updates)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 
@@ -20,4 +21,5 @@
 **Links**
 
 - [Source code](https://github.com/NtGitG/minecraft-ai-translator)
+- [Releases / Download](https://github.com/NtGitG/minecraft-ai-translator/releases/latest)
 - [Issues](https://github.com/NtGitG/minecraft-ai-translator/issues)

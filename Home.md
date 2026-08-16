@@ -2,9 +2,13 @@
 
 A client-side AI translator for **Minecraft 1.8.9 Forge**.
 
-MineGlot translates your own messages, selected player chat, private messages, and signs using OpenAI or Claude. Your API key stays on your computer.
+MineGlot translates your own messages, selected player chat, private messages,
+and signs using OpenAI or Claude. Your API key is stored on your computer and
+sent only to the selected provider over HTTPS for validation and translations.
 
 **Minecraft 1.8.9** - **Forge 11.15.1.2318** - **Java 8** - **Client Side Only**
+
+**Current stable release:** [MineGlot 1.0.3](https://github.com/NtGitG/minecraft-ai-translator/releases/tag/v1.0.3)
 
 ## Preview
 
@@ -14,11 +18,12 @@ MineGlot translates your own messages, selected player chat, private messages, a
 
 - **Chat translation** - translate your own messages with `/trs` or `/translate`.
 - **Clickable chat translation** - use `/translation` and click a visible chat line.
-- **Private messages** - send a translated `/msg` with `/trs <player> <text>`.
+- **Private messages** - send a translated `/msg` safely with `/trs msg <player> <text>`.
 - **Target players** - choose whose chat should be auto-translated.
 - **Sign translation** - translate signs in the world.
 - **Provider support** - OpenAI and Claude with model selection from the GUI.
 - **Cache-first flow** - memory + RocksDB reduce repeated API calls.
+- **Update notification** - learn about a newer stable release without automatic installation.
 
 ## Screenshots
 
@@ -35,6 +40,7 @@ MineGlot translates your own messages, selected player chat, private messages, a
 | [Configuration](Configuration) | GUI settings and local files |
 | [Commands](Commands) | Slash commands |
 | [Languages & Models](Languages-and-Models) | Supported languages and AI models |
+| [Updates](Updates) | Release checks, download safety, and manual installation |
 | [Architecture](Architecture) | Code layout for developers |
 | [Troubleshooting](Troubleshooting) | Common fixes |
 | [FAQ](FAQ) | Quick answers |
@@ -42,9 +48,10 @@ MineGlot translates your own messages, selected player chat, private messages, a
 
 ## Quick Start
 
-1. Put the MineGlot `.jar` in `.minecraft/mods`.
-2. Launch Minecraft with Forge 1.8.9.
-3. Open the MineGlot GUI and set your API key, language, and model.
-4. Test with `/trs Bonjour`.
+1. Download the final jar from the [latest GitHub release](https://github.com/NtGitG/minecraft-ai-translator/releases/latest).
+2. Remove older MineGlot jars, then put the new jar in `.minecraft/mods`.
+3. Launch Minecraft with Forge 1.8.9.
+4. Open the MineGlot GUI and set your API key, language, and model.
+5. Test with `/trs Bonjour`.
 
 See [Getting Started](Getting-Started) for the full guide.

@@ -1,6 +1,8 @@
 # Configuration
 
-MineGlot is configured from the in-game GUI. The mod is client-side only, and your API key stays stored locally on your computer.
+MineGlot is configured from the in-game GUI. The mod is client-side only. Your
+API key is stored locally and is transmitted only to the selected AI provider
+over HTTPS when MineGlot validates the key or requests a translation.
 
 ## File Locations
 
@@ -8,6 +10,7 @@ MineGlot is configured from the in-game GUI. The mod is client-side only, and yo
 | --- | --- |
 | Main config | `.minecraft/config/mineglot.cfg` |
 | Translation cache | `.minecraft/config/mineglot/translations` |
+| Statistics exports | `.minecraft/config/mineglot/exports` |
 | UI language files | Inside the mod jar: `assets/mineglot/lang/` |
 
 ## Main Configuration Screen
@@ -27,7 +30,9 @@ From this screen you can access the important setup pages:
 
 ![API key screen](images/api-key.png)
 
-Your key is stored locally in `mineglot.cfg`. It is only used to send translation requests to the AI provider you choose.
+Your key is stored locally in `mineglot.cfg`. It is sent only to the OpenAI or
+Anthropic HTTPS API selected in the GUI for validation and translation requests.
+The GitHub update check never receives your provider key.
 
 Do not share `mineglot.cfg`, logs, or screenshots that show private keys.
 
@@ -61,6 +66,15 @@ Use this screen to select online players whose chat should be translated automat
 ![Statistics screen](images/stats.png)
 
 The statistics screen shows cache entries, success rate, memory usage, cache hits, and misses.
+
+## Update checks
+
+MineGlot 1.0.3 and later check once per game session for a newer stable GitHub
+release. The check runs in the background and failures do not block the mod.
+There is currently no setting to disable or customize it.
+
+The notification opens only the official GitHub release page after confirmation;
+MineGlot never replaces its own jar. See [Updates](Updates) for the complete flow.
 
 ## Safe Reset
 

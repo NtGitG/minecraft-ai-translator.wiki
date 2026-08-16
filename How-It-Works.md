@@ -1,6 +1,8 @@
 # How It Works
 
-MineGlot is a **client-side** mod. Nothing runs on the server: your API key and cache stay on your PC.
+MineGlot is a **client-side** mod. Nothing needs to be installed on the server.
+Your API key and cache are stored on your PC; the key is transmitted only to
+the selected OpenAI or Anthropic HTTPS API when validating it or translating.
 
 ## In-Game Context
 
@@ -14,11 +16,19 @@ The HUD shows useful translation context without opening the menu.
 
 You type text yourself. The mod sends it to the selected AI provider and shows or sends the translated result.
 
-- `/translate <text>` or `/trs <text>` translates text to your selected language.
-- `/trs <player> <text>` translates text and sends it as a private message to an online player.
-- `/translation` lets you click an already visible or incoming chat line for translation.
+- `/translate <text>` or `/trs <text>` translates to your **target language** and
+  sends the result in public chat.
+- `/trs msg <player> <text>` (or `/translate msg ...`) translates to your
+  **target language** and sends the result privately with `/msg` after validating
+  the online recipient.
+- `/translation [text]` translates to your **default language** and displays the
+  result locally. With no text, it lets you click an already visible or incoming
+  chat line.
 
 Command translations do **not** require a player on the target list.
+
+> The word `msg` is mandatory for private translations. `/trs Steve Bonjour` is
+> treated as a normal public translation of the whole text `Steve Bonjour`.
 
 ### 2. Incoming Chat
 
@@ -41,7 +51,7 @@ Chat message -> parse player + text -> target filter
 
 ## Signs
 
-If sign translation is enabled, look at a sign to get a translation.
+If sign translation is enabled, right-click a sign block to translate it.
 
 Sign translation is separate from chat commands and target players.
 
@@ -56,12 +66,25 @@ Same text + same target language can return instantly without a new API call.
 
 ![Cache statistics](images/stats.png)
 
-Use `/trs-clear` to remove the last cached translation if you need a fresh result.
+`/trs-clear` can remove the latest eligible `/translate` or `/trs` cache entry
+once, within five minutes. It does not clear automatic chat, sign, or
+`/translation` results.
 
 ## Language Detection
 
-For incoming chat, Lingua detects the source language when needed.
+MineGlot first checks its unified cache. On a cache miss, Lingua attempts source
+language detection for commands, incoming chat, and signs. If detection is not
+available, the provider request falls back to `auto`.
 
-For `/translate` and `/trs`, you choose the target language in settings. The pipeline uses source detection only where the provider request needs it.
+The destination still depends on the action: `/translate`, `/trs`, and `/trs msg`
+use the target language; incoming chat, signs, and `/translation` use the default
+language.
+
+## Update checks
+
+MineGlot 1.0.3 and later start one asynchronous check per session against the
+latest stable GitHub release. If a newer semantic version exists, the prompt is
+shown from the Minecraft main menu. Downloading and installation always remain
+manual. See [Updates](Updates).
 
 > Note: some servers restrict client mods. Check server rules before using MineGlot online.
